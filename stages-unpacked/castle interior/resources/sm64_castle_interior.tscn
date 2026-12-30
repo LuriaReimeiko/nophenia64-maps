@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://c7lbcl44kyl7j"]
+
+[ext_resource type="PackedScene" uid="uid://1drdklkjwbk" path="res://stages-unpacked/castle interior/resources/sm64-castle_interior.glb" id="1_p5lh2"]
+[ext_resource type="Texture2D" uid="uid://dkygc6yrs6wv5" path="res://stages-unpacked/castle interior/resources/tex/sm64-castle_interior_ROM_04001000_64x32_004.png" id="2_1b3i8"]
+[ext_resource type="Texture2D" uid="uid://b803m4x0uvlf8" path="res://stages-unpacked/castle interior/resources/tex/sm64-castle_interior_ROM_04001000_64x32_005.png" id="2_86gp4"]
+[ext_resource type="Texture2D" uid="uid://dwch2unu84qjq" path="res://stages-unpacked/castle interior/resources/tex/sm64-castle_interior_ROM_04000000_64x32_007.png" id="3_jbmh7"]
+[ext_resource type="Texture2D" uid="uid://lvckcebmywvw" path="res://stages-unpacked/castle interior/resources/tex/sm64-castle_interior_ROM_04000000_64x32_006.png" id="4_4f6mk"]
+[ext_resource type="Texture2D" uid="uid://b8stldtuyxs1i" path="res://stages-unpacked/castle interior/resources/tex/sm64-castle_interior_ROM_04008800_32x32_008.png" id="4_j8r58"]
+[ext_resource type="Texture2D" uid="uid://re882cpe6o5g" path="res://stages-unpacked/castle interior/resources/tex/sm64-castle_interior_ROM_00E0C307_32x32_017.png" id="7_4f6mk"]
+[ext_resource type="Texture2D" uid="uid://balxaehr32xmp" path="res://stages-unpacked/castle interior/resources/nia.png" id="8_e8of3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e8of3"]
+resource_name = "ROM_material_004"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_1b3i8")
+texture_filter = 5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0c0b5"]
+resource_name = "ROM_material_005"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_86gp4")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3dn3n"]
+resource_name = "ROM_material_006"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_4f6mk")
+texture_filter = 5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="Shader" id="Shader_4f6mk"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap_anisotropic, repeat_disable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+}
+
+void fragment() {
+	vec2 base_uv = vec2(fract(UV.x), UV.y);
+
+	vec4 albedo_tex = texture(texture_albedo, base_uv);
+
+	// Vertex Color Use as Albedo: Enabled
+	albedo_tex *= COLOR;
+
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4f6mk"]
+resource_name = "ROM_material_007"
+render_priority = 0
+shader = SubResource("Shader_4f6mk")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("3_jbmh7")
+shader_parameter/albedo_texture_size = Vector2i(64, 32)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d40k7"]
+resource_name = "ROM_material_008"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_j8r58")
+texture_filter = 5
+metadata/extras = {
+"source_unlit_proof": {
+"reasons": ["source G_LIGHTING disabled at every vertex load"],
+"sourceCommit": "9921382a68bb0c865e5e45eb594d9c64db59b1af",
+"triangles": 32.0
+}
+}
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ii278"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+no_depth_test = true
+shading_mode = 0
+specular_mode = 2
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4f6mk"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("7_4f6mk")
+texture_filter = 5
+texture_repeat = false
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_57fve"]
+material = SubResource("StandardMaterial3D_4f6mk")
+size = Vector2(2.63, 2.63)
+center_offset = Vector3(1.3, 0, 1.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yg8f5"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("8_e8of3")
+texture_repeat = false
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2ilp5"]
+material = SubResource("StandardMaterial3D_yg8f5")
+size = Vector2(5, 8)
+orientation = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e8of3"]
+size = Vector3(4.7468414, 1, 4.676689)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3dn3n"]
+size = Vector3(3.100895, 1, 7.5136547)
+
+[node name="stage_sm64_castle_interior" unique_id=1737218293 instance=ExtResource("1_p5lh2")]
+
+[node name="skinned" parent="ArmatureObj/Skeleton3D" parent_id_path=PackedInt32Array(2094927929) index="0" unique_id=2050439985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3595343, -3.1062183, -0.42442608)
+surface_material_override/4 = SubResource("StandardMaterial3D_e8of3")
+surface_material_override/5 = SubResource("StandardMaterial3D_0c0b5")
+surface_material_override/6 = SubResource("StandardMaterial3D_3dn3n")
+surface_material_override/7 = SubResource("ShaderMaterial_4f6mk")
+surface_material_override/8 = SubResource("StandardMaterial3D_d40k7")
+surface_material_override/17 = SubResource("StandardMaterial3D_ii278")
+surface_material_override/18 = SubResource("StandardMaterial3D_ii278")
+
+[node name="sol_pattern_nw" type="MeshInstance3D" parent="." index="1" unique_id=890144969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.191, -3.604, 4.144)
+mesh = SubResource("PlaneMesh_57fve")
+
+[node name="sol_pattern_ne" type="MeshInstance3D" parent="." index="2" unique_id=695065016]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, -14.989, -3.604, 4.144)
+mesh = SubResource("PlaneMesh_57fve")
+
+[node name="sol_pattern_se" type="MeshInstance3D" parent="." index="3" unique_id=1855744969]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -14.989, -3.604, 9.346)
+mesh = SubResource("PlaneMesh_57fve")
+
+[node name="sol_pattern_sw" type="MeshInstance3D" parent="." index="4" unique_id=1265782917]
+transform = Transform3D(1, 0, -8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -20.191, -3.604, 9.346)
+mesh = SubResource("PlaneMesh_57fve")
+
+[node name="nia" type="MeshInstance3D" parent="." index="5" unique_id=1200187310]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17.595, 10, 14.925)
+mesh = SubResource("PlaneMesh_2ilp5")
+
+[node name="stair_col_r" type="StaticBody3D" parent="." index="6" unique_id=2102247211]
+transform = Transform3D(0.7071067, -0.3183771, -0.63137627, 0, 0.8929008, -0.45025322, 0.7071067, 0.3183771, 0.63137627, -2.9214132, -2.5473807, 2.5993478)
+
+[node name="col_shape" type="CollisionShape3D" parent="stair_col_r" index="0" unique_id=299884306]
+transform = Transform3D(1, 0, 0, 0, 1, 5.9604645e-08, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_e8of3")
+
+[node name="stair_col_l" type="StaticBody3D" parent="." index="7" unique_id=1728626925]
+transform = Transform3D(0.7071067, 0.31837714, 0.63137627, 0, 0.8929008, -0.45025322, -0.70710677, 0.31837705, 0.6313762, -32.269665, -2.5473807, 2.599348)
+
+[node name="col_shape" type="CollisionShape3D" parent="stair_col_l" index="0" unique_id=898467740]
+transform = Transform3D(1, 0, 0, 0, 1, 5.9604645e-08, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_e8of3")
+
+[node name="stair_col_m" type="StaticBody3D" parent="." index="8" unique_id=817762285]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.7071067, -0.7071067, 0, 0.7071067, 0.7071067, -17.661535, -1.0099702, -1.6327629)
+
+[node name="col_shape" type="CollisionShape3D" parent="stair_col_m" index="0" unique_id=1154827846]
+transform = Transform3D(1, 0, 0, 0, 1, 8.940697e-08, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_3dn3n")
