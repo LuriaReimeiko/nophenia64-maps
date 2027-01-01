@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://nnl0jamx2qum"]
+
+[ext_resource type="Script" uid="uid://xkfelnvh5g7h" path="res://gdscript/stage.gd" id="1_g3ov7"]
+[ext_resource type="AudioStream" uid="uid://bbqx0rg8em7r5" path="res://stages-unpacked/castle_grounds/resources/audio/castle_outdoors_ambient.ogg" id="2_wknej"]
+[ext_resource type="Shader" uid="uid://bhxlwunea7rnw" path="res://gdshader/weird_sky.gdshader" id="2_xw88n"]
+[ext_resource type="Texture2D" uid="uid://cjb14fmpmn7i1" path="res://texture/sky_night_trees.png" id="3_lt0f6"]
+[ext_resource type="Script" uid="uid://dfcdio1i8lh8v" path="res://gdscript/rotate_sky.gd" id="4_rbr2y"]
+[ext_resource type="PackedScene" uid="uid://pt1ewjojd8ak" path="res://stages-unpacked/castle_grounds/resources/sm64_castle_grounds.tscn" id="5_37hw4"]
+[ext_resource type="ArrayMesh" uid="uid://dnt8h2ecwoyg3" path="res://stages-unpacked/castle_grounds/resources/simple_door.glb" id="6_0koyu"]
+[ext_resource type="PackedScene" uid="uid://b74aymkxe5w2h" path="res://resource/interactable.tscn" id="7_cwcux"]
+[ext_resource type="Script" uid="uid://vc0rdta8u0ko" path="res://gdscript/entrance.gd" id="8_ioqoh"]
+[ext_resource type="Script" uid="uid://cox0nxrngqnn" path="res://stages-unpacked/castle_grounds/scripts/triple_jump.gd" id="9_emay3"]
+
+[sub_resource type="Gradient" id="Gradient_tk3yx"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.3, 0.9)
+colors = PackedColorArray(0, 0, 0, 1, 0.312, 0.31849998, 0.39, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ugwwq"]
+gradient = SubResource("Gradient_tk3yx")
+width = 64
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0y841"]
+shader = ExtResource("2_xw88n")
+shader_parameter/source_panorama = ExtResource("3_lt0f6")
+shader_parameter/exposure = 0.5
+shader_parameter/uv_offset = Vector2(0, 0.4)
+shader_parameter/uv_scale = 0.5
+
+[sub_resource type="Sky" id="Sky_mnowh"]
+sky_material = SubResource("ShaderMaterial_0y841")
+
+[sub_resource type="Environment" id="Environment_16or2"]
+background_mode = 2
+background_color = Color(0.0784314, 0.160784, 0.305882, 1)
+sky = SubResource("Sky_mnowh")
+ambient_light_color = Color(0.2627451, 0.27058825, 0.2901961, 1)
+ambient_light_sky_contribution = 0.98
+tonemap_mode = 4
+tonemap_exposure = 2.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_height = 1.0
+fog_height_density = 1.0
+fog_depth_curve = 1.6817931
+fog_depth_begin = 2.0
+fog_depth_end = 64.0
+adjustment_enabled = true
+adjustment_brightness = 1.2
+adjustment_contrast = 0.86
+adjustment_saturation = 1.2
+adjustment_color_correction = SubResource("GradientTexture1D_ugwwq")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tk3yx"]
+points = PackedVector3Array(-0.5485747, 0.07256247, -0.145, 0.9227017, 0.07256247, -0.145, -0.5485747, 2.4874375, -0.145, 0.9227017, 2.4874375, -0.145, -0.6051623, 2.5803175, 0.15972212, -0.6051623, -0.020317435, 0.15972212, 0.97928935, 2.5803175, 0.15972212, 0.97928935, -0.020317435, 0.15972212, 0.53230524, 1.0363814, 0.40357143, 0.77611476, 1.2395241, 0.40357143, 0.73547983, 0.87396896, 0.40357143, 0.8529978, 1.0518087, 0.3855588, 0.65421, 1.2395241, 0.40357143, 0.53230524, 1.1175876, 0.40357143, 0.6948449, 0.87396896, 0.40357143)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0y841"]
+points = PackedVector3Array(-0.5485747, 0.07256247, -0.145, 0.9227017, 0.07256247, -0.145, -0.5485747, 2.4874375, -0.145, 0.9227017, 2.4874375, -0.145, -0.6051623, 2.5803175, 0.15972212, -0.6051623, -0.020317435, 0.15972212, 0.97928935, 2.5803175, 0.15972212, 0.97928935, -0.020317435, 0.15972212, 0.53230524, 1.0363814, 0.40357143, 0.77611476, 1.2395241, 0.40357143, 0.73547983, 0.87396896, 0.40357143, 0.8529978, 1.0518087, 0.3855588, 0.65421, 1.2395241, 0.40357143, 0.53230524, 1.1175876, 0.40357143, 0.6948449, 0.87396896, 0.40357143)
+
+[node name="stage_castle_grounds" type="Node3D" unique_id=796103111 node_paths=PackedStringArray("_entrance")]
+script = ExtResource("1_g3ov7")
+stage_name = "Castle Grounds"
+stage_author = "LuriaReimeiko"
+bgm = ExtResource("2_wknej")
+bgm_pitch = 0.6
+bgm_volume = 0.15
+_entrance = [NodePath("entrances/entrance"), NodePath("entrances/entrance_castle")]
+respawn_y = -4
+_stage_light = Color(0.328, 0.3484, 0.4, 1)
+
+[node name="world_environment" type="WorldEnvironment" parent="." unique_id=1467362716]
+environment = SubResource("Environment_16or2")
+script = ExtResource("4_rbr2y")
+_speed = 0.004
+
+[node name="omni_light_3d" type="OmniLight3D" parent="world_environment" unique_id=574532885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024924874, 25.024773, -18.701862)
+light_color = Color(0.71533126, 0.7821284, 0.9101636, 1)
+light_energy = 0.4
+omni_range = 14.0
+
+[node name="omni_light_3d2" type="OmniLight3D" parent="world_environment" unique_id=1407712413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024924874, 39.8071, -55.084084)
+light_color = Color(0.71533126, 0.7821284, 0.9101636, 1)
+light_energy = 0.4
+omni_range = 36.0
+
+[node name="castle_grounds" type="Node3D" parent="." unique_id=1288456759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+
+[node name="sm64-castle_grounds" parent="castle_grounds" unique_id=1327714003 instance=ExtResource("5_37hw4")]
+
+[node name="doors" type="Node3D" parent="castle_grounds" unique_id=1302248747]
+
+[node name="interior" type="MeshInstance3D" parent="castle_grounds/doors" unique_id=345341429]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, -0.95505583, 8.029987, -31.502058)
+mesh = ExtResource("6_0koyu")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_grounds/doors/interior" unique_id=1050072372]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_grounds/doors/interior/StaticBody3D" unique_id=1835654848]
+shape = SubResource("ConvexPolygonShape3D_tk3yx")
+
+[node name="interactable" parent="castle_grounds/doors/interior" unique_id=731676892 instance=ExtResource("7_cwcux")]
+_to_stage = "castle_interior"
+
+[node name="interior2" type="MeshInstance3D" parent="castle_grounds/doors" unique_id=1871284481]
+transform = Transform3D(-1.01, 0, 0, 0, 1.01, -8.829701e-08, 0, 8.829701e-08, 1.01, 0.9715049, 8.029987, -31.502058)
+mesh = ExtResource("6_0koyu")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_grounds/doors/interior2" unique_id=78229004]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_grounds/doors/interior2/StaticBody3D" unique_id=670863375]
+shape = SubResource("ConvexPolygonShape3D_0y841")
+
+[node name="interactable" parent="castle_grounds/doors/interior2" unique_id=901276468 instance=ExtResource("7_cwcux")]
+_to_stage = "castle_interior"
+
+[node name="entrances" type="Node" parent="." unique_id=1429960929]
+
+[node name="entrance" type="Node3D" parent="entrances" unique_id=616085041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.159, 2.202, 46.97)
+script = ExtResource("8_ioqoh")
+stage_light = Color(0.36078432, 0.3882353, 0.4509804, 1)
+metadata/_custom_type_script = "uid://vc0rdta8u0ko"
+
+[node name="entrance_castle" type="Node3D" parent="entrances" unique_id=1840276659]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.032, 7.833, -29.257)
+script = ExtResource("8_ioqoh")
+stage_light = Color(0.36078432, 0.3882353, 0.4509804, 1)
+metadata/_custom_type_script = "uid://vc0rdta8u0ko"
+
+[node name="scripts" type="Node" parent="." unique_id=623168129]
+
+[node name="triple_jump" type="Node3D" parent="scripts" unique_id=308706527]
+script = ExtResource("9_emay3")
+double_height = 1.0
+triple_height = 1.6

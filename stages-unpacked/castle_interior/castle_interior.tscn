@@ -1,0 +1,355 @@
+[gd_scene format=3 uid="uid://bna1stl0qpywe"]
+
+[ext_resource type="Script" uid="uid://xkfelnvh5g7h" path="res://gdscript/stage.gd" id="1_xbrsn"]
+[ext_resource type="Shader" uid="uid://bhxlwunea7rnw" path="res://gdshader/weird_sky.gdshader" id="2_s8j0j"]
+[ext_resource type="AudioStream" uid="uid://dxwpatyjvjnpp" path="res://stages-unpacked/castle_interior/resources/audio/inside_the_castle_walls.ogg" id="2_y7v5y"]
+[ext_resource type="Texture2D" uid="uid://cjb14fmpmn7i1" path="res://texture/sky_night_trees.png" id="3_6eov8"]
+[ext_resource type="Script" uid="uid://dfcdio1i8lh8v" path="res://gdscript/rotate_sky.gd" id="4_0bi2u"]
+[ext_resource type="PackedScene" uid="uid://c7lbcl44kyl7j" path="res://stages-unpacked/castle_interior/resources/sm64_castle_interior.tscn" id="5_edpnp"]
+[ext_resource type="ArrayMesh" uid="uid://6sr40p528a1q" path="res://stages-unpacked/castle_interior/resources/key_door.glb" id="6_v7kqy"]
+[ext_resource type="PackedScene" uid="uid://b74aymkxe5w2h" path="res://resource/interactable.tscn" id="7_5xyph"]
+[ext_resource type="ArrayMesh" uid="uid://b3ojoex8jkwc3" path="res://stages-unpacked/castle_interior/resources/star_door.glb" id="8_x7jt2"]
+[ext_resource type="ArrayMesh" uid="uid://dyv8m87wu62j" path="res://stages-unpacked/castle_interior/resources/simple_door.glb" id="9_syq4c"]
+[ext_resource type="ArrayMesh" uid="uid://byp7mn27plv0k" path="res://stages-unpacked/castle_interior/resources/wooden_door.glb" id="10_4oqvs"]
+[ext_resource type="AudioStream" uid="uid://16uxrp3e3lji" path="res://stages-unpacked/castle_interior/resources/audio/open_wood_door.ogg" id="11_k7dpo"]
+[ext_resource type="PackedScene" uid="uid://cuxdhg6mk4yrp" path="res://resource/amelia.tscn" id="11_kns4e"]
+[ext_resource type="Script" uid="uid://vc0rdta8u0ko" path="res://gdscript/entrance.gd" id="12_yatpd"]
+[ext_resource type="Script" uid="uid://o6648gbp8r3j" path="res://stages-unpacked/castle_interior/scripts/triple_jump.gd" id="13_s8j0j"]
+
+[sub_resource type="Gradient" id="Gradient_rvtp0"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.3, 0.9)
+colors = PackedColorArray(0, 0, 0, 1, 0.312, 0.31849998, 0.39, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rvtp0"]
+gradient = SubResource("Gradient_rvtp0")
+width = 64
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ohad"]
+shader = ExtResource("2_s8j0j")
+shader_parameter/source_panorama = ExtResource("3_6eov8")
+shader_parameter/exposure = 0.5
+shader_parameter/uv_offset = Vector2(0, 0.4)
+shader_parameter/uv_scale = 0.5
+
+[sub_resource type="Sky" id="Sky_7ohad"]
+sky_material = SubResource("ShaderMaterial_7ohad")
+
+[sub_resource type="Environment" id="Environment_kdfjn"]
+background_mode = 2
+background_color = Color(0.0784314, 0.160784, 0.305882, 1)
+sky = SubResource("Sky_7ohad")
+ambient_light_color = Color(0.26099998, 0.27211666, 0.29, 1)
+ambient_light_sky_contribution = 0.98
+tonemap_mode = 4
+tonemap_exposure = 2.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_height = 1.0
+fog_height_density = 1.0
+fog_depth_curve = 1.6817931
+fog_depth_begin = 2.0
+fog_depth_end = 64.0
+adjustment_enabled = true
+adjustment_brightness = 1.2
+adjustment_contrast = 0.86
+adjustment_saturation = 1.2
+adjustment_color_correction = SubResource("GradientTexture1D_rvtp0")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_slcj3"]
+points = PackedVector3Array(-0.6051623, -0.020317435, -0.166492, 0.5729402, 1.0363814, -0.41031742, -0.6051623, 2.5803175, -0.166492, 0.97928935, 2.5803175, -0.166492, 0.97928935, -0.020317435, -0.166492, -0.5516335, 2.492458, 0.1475, -0.5516335, 0.06754195, 0.1475, 0.9257605, 2.492458, 0.1475, 0.9257605, 0.06754195, 0.1475, 0.53230524, 1.0363814, 0.40238094, 0.77611476, 1.2395241, -0.41031742, 0.77611476, 1.2395241, 0.40238094, 0.73547983, 0.87396896, 0.40238094, 0.65421, 0.9144448, -0.41031742, 0.85540307, 1.0509845, 0.3780234, 0.8505612, 1.0526437, -0.38319248, 0.65421, 1.2395241, 0.40238094, 0.8793645, 1.0555995, 0.33288166, 0.88254344, 1.0922586, -0.34236488, 0.6135751, 1.1583179, -0.41031742, 0.53230524, 1.1175876, 0.40238094, 0.6948449, 0.87396896, 0.40238094, 0.6948449, 1.2395241, -0.41031742, 0.5729402, 1.1175876, -0.41031742)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rvtp0"]
+points = PackedVector3Array(-0.6051623, -0.020317435, -0.166492, 0.5729402, 1.0363814, -0.41031742, -0.6051623, 2.5803175, -0.166492, 0.97928935, 2.5803175, -0.166492, 0.97928935, -0.020317435, -0.166492, -0.5516335, 2.492458, 0.1475, -0.5516335, 0.06754195, 0.1475, 0.9257605, 2.492458, 0.1475, 0.9257605, 0.06754195, 0.1475, 0.53230524, 1.0363814, 0.40238094, 0.77611476, 1.2395241, -0.41031742, 0.77611476, 1.2395241, 0.40238094, 0.73547983, 0.87396896, 0.40238094, 0.65421, 0.9144448, -0.41031742, 0.85540307, 1.0509845, 0.3780234, 0.8505612, 1.0526437, -0.38319248, 0.65421, 1.2395241, 0.40238094, 0.8793645, 1.0555995, 0.33288166, 0.88254344, 1.0922586, -0.34236488, 0.6135751, 1.1583179, -0.41031742, 0.53230524, 1.1175876, 0.40238094, 0.6948449, 0.87396896, 0.40238094, 0.6948449, 1.2395241, -0.41031742, 0.5729402, 1.1175876, -0.41031742)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7ohad"]
+points = PackedVector3Array(0.78107953, 2.542222, 0.14999999, -0.78016233, -0.020317435, -0.17031744, -0.7569525, 0.017777922, 0.14999999, -0.78016233, 2.5803175, -0.17031744, 0.80428934, -0.020317435, -0.17031744, 0.80428934, 2.5803175, -0.17031744, -0.7569525, 2.542222, 0.14999999, 0.78107953, 0.017777922, 0.14999999)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_kdfjn"]
+points = PackedVector3Array(0.78107953, 2.542222, 0.14999999, -0.78016233, -0.020317435, -0.17031744, -0.7569525, 0.017777922, 0.14999999, -0.78016233, 2.5803175, -0.17031744, 0.80428934, -0.020317435, -0.17031744, 0.80428934, 2.5803175, -0.17031744, -0.7569525, 2.542222, 0.14999999, 0.78107953, 0.017777922, 0.14999999)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_v5iu1"]
+points = PackedVector3Array(-0.5485747, 0.07256247, -0.145, 0.9227017, 0.07256247, -0.145, -0.5485747, 2.4874375, -0.145, 0.9227017, 2.4874375, -0.145, -0.6051623, 2.5803175, 0.15972212, -0.6051623, -0.020317435, 0.15972212, 0.97928935, 2.5803175, 0.15972212, 0.97928935, -0.020317435, 0.15972212, 0.53230524, 1.0363814, 0.40357143, 0.77611476, 1.2395241, 0.40357143, 0.73547983, 0.87396896, 0.40357143, 0.8529978, 1.0518087, 0.3855588, 0.65421, 1.2395241, 0.40357143, 0.53230524, 1.1175876, 0.40357143, 0.6948449, 0.87396896, 0.40357143)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4ny32"]
+points = PackedVector3Array(-0.5485747, 0.07256247, -0.145, 0.9227017, 0.07256247, -0.145, -0.5485747, 2.4874375, -0.145, 0.9227017, 2.4874375, -0.145, -0.6051623, 2.5803175, 0.15972212, -0.6051623, -0.020317435, 0.15972212, 0.97928935, 2.5803175, 0.15972212, 0.97928935, -0.020317435, 0.15972212, 0.53230524, 1.0363814, 0.40357143, 0.77611476, 1.2395241, 0.40357143, 0.73547983, 0.87396896, 0.40357143, 0.8529978, 1.0518087, 0.3855588, 0.65421, 1.2395241, 0.40357143, 0.53230524, 1.1175876, 0.40357143, 0.6948449, 0.87396896, 0.40357143)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8pfr1"]
+points = PackedVector3Array(-0.5485747, 0.07256247, -0.145, 0.9227017, 0.07256247, -0.145, -0.5485747, 2.4874375, -0.145, 0.9227017, 2.4874375, -0.145, -0.6051623, 2.5803175, 0.15972212, -0.6051623, -0.020317435, 0.15972212, 0.97928935, 2.5803175, 0.15972212, 0.97928935, -0.020317435, 0.15972212, 0.53230524, 1.0363814, 0.40357143, 0.77611476, 1.2395241, 0.40357143, 0.73547983, 0.87396896, 0.40357143, 0.8529978, 1.0518087, 0.3855588, 0.65421, 1.2395241, 0.40357143, 0.53230524, 1.1175876, 0.40357143, 0.6948449, 0.87396896, 0.40357143)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xwuo3"]
+points = PackedVector3Array(-0.5485747, 0.07256247, -0.145, 0.9227017, 0.07256247, -0.145, -0.5485747, 2.4874375, -0.145, 0.9227017, 2.4874375, -0.145, -0.6051623, 2.5803175, 0.15972212, -0.6051623, -0.020317435, 0.15972212, 0.97928935, 2.5803175, 0.15972212, 0.97928935, -0.020317435, 0.15972212, 0.53230524, 1.0363814, 0.40357143, 0.77611476, 1.2395241, 0.40357143, 0.73547983, 0.87396896, 0.40357143, 0.8529978, 1.0518087, 0.3855588, 0.65421, 1.2395241, 0.40357143, 0.53230524, 1.1175876, 0.40357143, 0.6948449, 0.87396896, 0.40357143)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_phfvk"]
+points = PackedVector3Array(-0.5485747, 0.07256247, -0.145, 0.9227017, 0.07256247, -0.145, -0.5485747, 2.4874375, -0.145, 0.9227017, 2.4874375, -0.145, -0.6051623, 2.5803175, 0.15972212, -0.6051623, -0.020317435, 0.15972212, 0.97928935, 2.5803175, 0.15972212, 0.97928935, -0.020317435, 0.15972212, 0.53230524, 1.0363814, 0.40357143, 0.77611476, 1.2395241, 0.40357143, 0.73547983, 0.87396896, 0.40357143, 0.8529978, 1.0518087, 0.3855588, 0.65421, 1.2395241, 0.40357143, 0.53230524, 1.1175876, 0.40357143, 0.6948449, 0.87396896, 0.40357143)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2mtxk"]
+points = PackedVector3Array(-0.5485747, 0.07256247, -0.145, 0.9227017, 0.07256247, -0.145, -0.5485747, 2.4874375, -0.145, 0.9227017, 2.4874375, -0.145, -0.6051623, 2.5803175, 0.15972212, -0.6051623, -0.020317435, 0.15972212, 0.97928935, 2.5803175, 0.15972212, 0.97928935, -0.020317435, 0.15972212, 0.53230524, 1.0363814, 0.40357143, 0.77611476, 1.2395241, 0.40357143, 0.73547983, 0.87396896, 0.40357143, 0.8529978, 1.0518087, 0.3855588, 0.65421, 1.2395241, 0.40357143, 0.53230524, 1.1175876, 0.40357143, 0.6948449, 0.87396896, 0.40357143)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6nnd3"]
+points = PackedVector3Array(-0.59484124, -0.019841194, -0.16169944, -0.555012, 0.04551958, 0.1475, -0.59484124, 2.5198412, -0.16169944, 0.7144845, 0.85348535, -0.3997636, 0.95277786, 2.5198412, -0.16169944, 0.95277786, -0.019841194, -0.16169944, -0.555012, 2.4544804, 0.1475, 0.9129486, 2.4544804, 0.1475, 0.6351039, 0.85348535, 0.39373186, 0.9129486, 0.04551958, 0.1475, 0.51618445, 1.0916427, -0.3997636, 0.51618445, 1.0916427, 0.39373186, 0.7144845, 1.2104728, 0.39373186, 0.7144845, 1.2104728, -0.3997636, 0.82678884, 1.028059, -0.33610848, 0.8291158, 1.0272619, 0.33127317, 0.51618445, 0.97231543, -0.3997636, 0.78272307, 0.9938792, 0.36292216, 0.51618445, 0.97231543, 0.39373186, 0.6351039, 1.2104728, 0.39373186, 0.6351039, 0.85348535, -0.3997636, 0.6351039, 1.2104728, -0.3997636, 0.78064364, 0.9947613, -0.36769357)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xyd1g"]
+points = PackedVector3Array(-0.59484124, -0.019841194, -0.16169944, -0.555012, 0.04551958, 0.1475, -0.59484124, 2.5198412, -0.16169944, 0.7144845, 0.85348535, -0.3997636, 0.95277786, 2.5198412, -0.16169944, 0.95277786, -0.019841194, -0.16169944, -0.555012, 2.4544804, 0.1475, 0.9129486, 2.4544804, 0.1475, 0.6351039, 0.85348535, 0.39373186, 0.9129486, 0.04551958, 0.1475, 0.51618445, 1.0916427, -0.3997636, 0.51618445, 1.0916427, 0.39373186, 0.7144845, 1.2104728, 0.39373186, 0.7144845, 1.2104728, -0.3997636, 0.82678884, 1.028059, -0.33610848, 0.8291158, 1.0272619, 0.33127317, 0.51618445, 0.97231543, -0.3997636, 0.78272307, 0.9938792, 0.36292216, 0.51618445, 0.97231543, 0.39373186, 0.6351039, 1.2104728, 0.39373186, 0.6351039, 0.85348535, -0.3997636, 0.6351039, 1.2104728, -0.3997636, 0.78064364, 0.9947613, -0.36769357)
+
+[node name="stage_castle_interior" type="Node3D" unique_id=1345998530 node_paths=PackedStringArray("_entrance")]
+script = ExtResource("1_xbrsn")
+stage_name = "Castle Interior"
+stage_author = "LuriaReimeiko"
+bgm = ExtResource("2_y7v5y")
+bgm_pitch = 0.6
+bgm_volume = 0.1
+_has_reverb = true
+_entrance = [NodePath("entrances/entrance"), NodePath("entrances/entrance_sol"), NodePath("entrances/entrance_bbb"), NodePath("entrances/entrance_ccm"), NodePath("entrances/entrance_tf"), NodePath("entrances/entrance_rb")]
+_stage_light = Color(0.2975, 0.31237498, 0.35, 1)
+
+[node name="world_environment" type="WorldEnvironment" parent="." unique_id=629214022]
+environment = SubResource("Environment_kdfjn")
+script = ExtResource("4_0bi2u")
+_speed = 0.004
+
+[node name="omni_light_3d" type="OmniLight3D" parent="world_environment" unique_id=2130962922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.027055979, 11.548605, -5.8227577)
+light_color = Color(0.71533126, 0.7821284, 0.9101636, 1)
+light_energy = 0.4
+omni_range = 8.0
+
+[node name="omni_light_3d2" type="OmniLight3D" parent="world_environment" unique_id=1438338433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.027055979, 1.2039058, 0.631423)
+light_color = Color(0.71533126, 0.7821284, 0.9101636, 1)
+light_energy = 0.1
+omni_range = 8.0
+
+[node name="castle_interior" type="Node3D" parent="." unique_id=571120099]
+
+[node name="sm64_castle_model" parent="castle_interior" unique_id=1737218293 instance=ExtResource("5_edpnp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 3.1, -18)
+
+[node name="doors" type="Node3D" parent="castle_interior" unique_id=2078407961]
+
+[node name="locked" type="Node3D" parent="castle_interior/doors" unique_id=1955546094]
+
+[node name="key_door" type="MeshInstance3D" parent="castle_interior/doors/locked" unique_id=1569373198]
+transform = Transform3D(1.0199999, 0, -1.7881393e-07, 0, 1.02, 0, 1.7881393e-07, 0, 1.0199999, -1.0411491, 5.1137767, -29.01004)
+mesh = ExtResource("6_v7kqy")
+
+[node name="interactable" parent="castle_interior/doors/locked/key_door" unique_id=731676892 instance=ExtResource("7_5xyph")]
+uninteractable = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/locked/key_door" unique_id=2072186033]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/locked/key_door/StaticBody3D" unique_id=1067197380]
+shape = SubResource("ConvexPolygonShape3D_slcj3")
+
+[node name="key_door2" type="MeshInstance3D" parent="castle_interior/doors/locked" unique_id=605979912]
+transform = Transform3D(-1.02, 0, 1.5401571e-07, 0, 1.02, 0, -1.5401571e-07, 0, -1.02, 0.8601223, 5.114, -29.007555)
+mesh = ExtResource("6_v7kqy")
+
+[node name="interactable" parent="castle_interior/doors/locked/key_door2" unique_id=1364888894 instance=ExtResource("7_5xyph")]
+uninteractable = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/locked/key_door2" unique_id=1315903295]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/locked/key_door2/StaticBody3D" unique_id=1977268445]
+shape = SubResource("ConvexPolygonShape3D_rvtp0")
+
+[node name="star_door" type="MeshInstance3D" parent="castle_interior/doors/locked" unique_id=350936682]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -16.799194, 5.1137776, -32.368515)
+mesh = ExtResource("8_x7jt2")
+skeleton = NodePath("")
+
+[node name="interactable" parent="castle_interior/doors/locked/star_door" unique_id=572032632 instance=ExtResource("7_5xyph")]
+uninteractable = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/locked/star_door" unique_id=1176499320]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/locked/star_door/StaticBody3D" unique_id=1410468238]
+shape = SubResource("ConvexPolygonShape3D_7ohad")
+
+[node name="star_door2" type="MeshInstance3D" parent="castle_interior/doors/locked" unique_id=1800295816]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -15.683132, 5.1137776, -33.484577)
+mesh = ExtResource("8_x7jt2")
+skeleton = NodePath("../../../..")
+
+[node name="interactable" parent="castle_interior/doors/locked/star_door2" unique_id=1774809402 instance=ExtResource("7_5xyph")]
+uninteractable = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/locked/star_door2" unique_id=1822885488]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/locked/star_door2/StaticBody3D" unique_id=1784543487]
+shape = SubResource("ConvexPolygonShape3D_kdfjn")
+
+[node name="simple_door" type="MeshInstance3D" parent="castle_interior/doors/locked" unique_id=1105236308]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 16.319061, 6.1337795, -33.184433)
+mesh = ExtResource("9_syq4c")
+skeleton = NodePath("../../../..")
+
+[node name="interactable" parent="castle_interior/doors/locked/simple_door" unique_id=1103353758 instance=ExtResource("7_5xyph")]
+uninteractable = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/locked/simple_door" unique_id=578665778]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/locked/simple_door/StaticBody3D" unique_id=1719871809]
+shape = SubResource("ConvexPolygonShape3D_v5iu1")
+
+[node name="working" type="Node3D" parent="castle_interior/doors" unique_id=75883583]
+
+[node name="whomp_fortress" type="MeshInstance3D" parent="castle_interior/doors/working" unique_id=1628856197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5156765, -0.0062172413, -28.992722)
+mesh = ExtResource("9_syq4c")
+skeleton = NodePath("../../../sm64_castle_model")
+
+[node name="interactable" parent="castle_interior/doors/working/whomp_fortress" unique_id=1639974663 instance=ExtResource("7_5xyph")]
+uninteractable = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/working/whomp_fortress" unique_id=373389735]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/working/whomp_fortress/StaticBody3D" unique_id=1862846739]
+shape = SubResource("ConvexPolygonShape3D_4ny32")
+
+[node name="cool_cool_mountain" type="MeshInstance3D" parent="castle_interior/doors/working" unique_id=1415474262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.070264, -0.0062172413, -28.992722)
+mesh = ExtResource("9_syq4c")
+skeleton = NodePath("../../../sm64_castle_model")
+
+[node name="interactable" parent="castle_interior/doors/working/cool_cool_mountain" unique_id=458867500 instance=ExtResource("7_5xyph")]
+uninteractable = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/working/cool_cool_mountain" unique_id=1796911606]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/working/cool_cool_mountain/StaticBody3D" unique_id=1581597352]
+shape = SubResource("ConvexPolygonShape3D_4ny32")
+
+[node name="jolly_roger_bay" type="MeshInstance3D" parent="castle_interior/doors/working" unique_id=1773963305]
+transform = Transform3D(-8.940697e-08, 0, -1, 0, 1, 0, 1, 0, -8.940697e-08, 20.72613, 2.0437794, -20.908146)
+mesh = ExtResource("9_syq4c")
+skeleton = NodePath("../../locked/simple_door")
+
+[node name="interactable" parent="castle_interior/doors/working/jolly_roger_bay" unique_id=1681791503 instance=ExtResource("7_5xyph")]
+uninteractable = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/working/jolly_roger_bay" unique_id=1304396543]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/working/jolly_roger_bay/StaticBody3D" unique_id=1542061153]
+shape = SubResource("ConvexPolygonShape3D_8pfr1")
+
+[node name="bobomb_field" type="MeshInstance3D" parent="castle_interior/doors/working" unique_id=938799412]
+transform = Transform3D(1.9841906e-09, 0, 1, 0, 1, 0, -1, 0, 1.9841906e-09, -20.88635, 2.0437794, -26.169262)
+mesh = ExtResource("9_syq4c")
+skeleton = NodePath("../../locked/simple_door")
+
+[node name="interactable" parent="castle_interior/doors/working/bobomb_field" unique_id=1371578089 instance=ExtResource("7_5xyph")]
+uninteractable = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/working/bobomb_field" unique_id=1289505791]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/working/bobomb_field/StaticBody3D" unique_id=1809038096]
+shape = SubResource("ConvexPolygonShape3D_xwuo3")
+
+[node name="castle_grounds" type="MeshInstance3D" parent="castle_interior/doors/working" unique_id=1539323645]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.86632466, -0.0062174685, 3.2396126)
+mesh = ExtResource("9_syq4c")
+skeleton = NodePath("../../../..")
+
+[node name="interactable" parent="castle_interior/doors/working/castle_grounds" unique_id=962527049 instance=ExtResource("7_5xyph")]
+_to_stage = "castle_grounds"
+_to_entrance = 1
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/working/castle_grounds" unique_id=771604571]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/working/castle_grounds/StaticBody3D" unique_id=1174430657]
+shape = SubResource("ConvexPolygonShape3D_phfvk")
+
+[node name="castle_grounds2" type="MeshInstance3D" parent="castle_interior/doors/working" unique_id=1880924622]
+transform = Transform3D(1, 0, -1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -1.0428054, -0.00621723, 3.2280042)
+mesh = ExtResource("9_syq4c")
+skeleton = NodePath("../../../..")
+
+[node name="interactable" parent="castle_interior/doors/working/castle_grounds2" unique_id=1710907483 instance=ExtResource("7_5xyph")]
+_to_stage = "castle_grounds"
+_to_entrance = 1
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/working/castle_grounds2" unique_id=309141381]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/working/castle_grounds2/StaticBody3D" unique_id=1597398025]
+shape = SubResource("ConvexPolygonShape3D_2mtxk")
+
+[node name="wooden_door" type="MeshInstance3D" parent="castle_interior/doors/working" unique_id=145055066]
+transform = Transform3D(0.72831994, 0, -0.72831994, 0, 1.03, 0, 0.72831994, 0, 0.72831994, -7.857125, -0.006217111, -26.674744)
+mesh = ExtResource("10_4oqvs")
+skeleton = NodePath("../..")
+
+[node name="interactable" parent="castle_interior/doors/working/wooden_door" unique_id=721023730 instance=ExtResource("7_5xyph")]
+_to_stage = "castle_courtyard"
+_interact_sfx = ExtResource("11_k7dpo")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/working/wooden_door" unique_id=520103276]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/working/wooden_door/StaticBody3D" unique_id=497088252]
+shape = SubResource("ConvexPolygonShape3D_6nnd3")
+
+[node name="wooden_door2" type="MeshInstance3D" parent="castle_interior/doors/working" unique_id=1859789237]
+transform = Transform3D(0.72832, 0, 0.7283199, 0, 1.03, 0, -0.7283199, 0, 0.72832, 7.4393587, -0.006217111, -26.404926)
+mesh = ExtResource("10_4oqvs")
+skeleton = NodePath("../..")
+
+[node name="interactable" parent="castle_interior/doors/working/wooden_door2" unique_id=679041934 instance=ExtResource("7_5xyph")]
+_to_stage = "castle_courtyard"
+_interact_sfx = ExtResource("11_k7dpo")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="castle_interior/doors/working/wooden_door2" unique_id=648369830]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="castle_interior/doors/working/wooden_door2/StaticBody3D" unique_id=1701727529]
+shape = SubResource("ConvexPolygonShape3D_xyd1g")
+
+[node name="anomalies" type="Node" parent="." unique_id=524406591]
+
+[node name="nebel" parent="anomalies" unique_id=1037867904 instance=ExtResource("11_kns4e")]
+transform = Transform3D(-1.1384233, 0, 0.97672534, 0, 1.5, 0, -0.97672534, 0, -1.1384233, -6.678767, -1.1387343, -6.69369)
+
+[node name="entrances" type="Node" parent="." unique_id=430958988]
+
+[node name="entrance" type="Node3D" parent="entrances" unique_id=1488808770]
+script = ExtResource("12_yatpd")
+stage_light = Color(0.36078432, 0.3882353, 0.4509804, 1)
+metadata/_custom_type_script = "uid://vc0rdta8u0ko"
+
+[node name="entrance_sol" type="Node3D" parent="entrances" unique_id=2129319676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -11.25)
+script = ExtResource("12_yatpd")
+stage_light = Color(0.36078432, 0.3882353, 0.4509804, 1)
+metadata/_custom_type_script = "uid://vc0rdta8u0ko"
+
+[node name="entrance_bbb" type="Node3D" parent="entrances" unique_id=1756521523]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -18.036364, 2.0517213, -26.340355)
+script = ExtResource("12_yatpd")
+stage_light = Color(0.36078432, 0.3882353, 0.4509804, 1)
+metadata/_custom_type_script = "uid://vc0rdta8u0ko"
+
+[node name="entrance_ccm" type="Node3D" parent="entrances" unique_id=370935868]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -12.909264, 0.007902145, -26.27723)
+script = ExtResource("12_yatpd")
+stage_light = Color(0.36078432, 0.3882353, 0.4509804, 1)
+metadata/_custom_type_script = "uid://vc0rdta8u0ko"
+
+[node name="entrance_tf" type="Node3D" parent="entrances" unique_id=164446771]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 12.696659, 0.007902145, -26.27723)
+script = ExtResource("12_yatpd")
+stage_light = Color(0.36078432, 0.3882353, 0.4509804, 1)
+metadata/_custom_type_script = "uid://vc0rdta8u0ko"
+
+[node name="entrance_rb" type="Node3D" parent="entrances" unique_id=1444316518]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 18.07734, 2.0517213, -20.696297)
+script = ExtResource("12_yatpd")
+stage_light = Color(0.36078432, 0.3882353, 0.4509804, 1)
+metadata/_custom_type_script = "uid://vc0rdta8u0ko"
+
+[node name="scripts" type="Node" parent="." unique_id=1559992393]
+
+[node name="triple_jump" type="Node3D" parent="scripts" unique_id=2102532197]
+script = ExtResource("13_s8j0j")
+double_height = 1.0
+triple_height = 1.6
